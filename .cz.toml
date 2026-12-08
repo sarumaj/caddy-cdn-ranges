@@ -5,3 +5,12 @@ name = "cz_conventional_commits"
 tag_format = "v$version"
 # The tag is the version: the release workflow builds it in.
 version_provider = "scm"
+
+# Maintain both Go modules (v2 in v2/ and v1 at root) independently on main.
+[[tool.release-bot.tracks]]
+major = 2
+paths = ["v2"]
+
+[[tool.release-bot.tracks]]
+major = 1
+paths = [".", ":!v2"]
